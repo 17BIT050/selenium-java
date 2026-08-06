@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  parallel="methods": Executes @Test methods in separate threads.
+  thread-count="5": Maximum 5 test methods run simultaneously.
+  data-provider-thread-count="3": Runs up to 3 DataProvider data rows concurrently.
+-->
+<suite name="Enterprise TestNG Parallel Suite" parallel="methods" thread-count="5" data-provider-thread-count="3">
+
+    <!-- Suite-level parameters injected into test scripts via @Parameters -->
+    <parameter name="baseUrl" value="https://the-internet.herokuapp.com"/>
+
+    <!-- TestNG Listeners for Extent Reports -->
+    <listeners>
+        <listener class-name="com.framework.listeners.ExtentTestListener"/>
+    </listeners>
+
+    <test name="Parallel Functional Automation Execution">
+        <classes>
+            <class name="com.framework.tests.EndToEndTests"/>
+        </classes>
+    </test>
+</suite>

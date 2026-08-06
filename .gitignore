@@ -1,0 +1,19 @@
+# Compiled Java class files
+*.class
+
+# Maven build outputs & generated execution reports
+/target/
+/reports/
+*.log
+
+# IDE specific files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
