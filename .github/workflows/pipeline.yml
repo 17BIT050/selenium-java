@@ -28,11 +28,11 @@ jobs:
       # Step 3: Run TestNG suite using Maven
       - name: Execute TestNG Tests
         run: mvn clean test
-          
-          # Step 4: Upload Extent HTML Report from the new 'reports' directory
-               - name: Upload Test Report
-               if: always()
-               uses: actions/upload-artifact@v4
-               with:
-                 name: extent-test-report
-                 path: reports/ExtentReport.html
+
+      # Step 4: Upload Extent HTML Report as an artifact (runs even if tests fail!)
+      - name: Upload Test Report
+        if: always() # Ensures report is saved regardless of PASS/FAIL status
+        uses: actions/upload-artifact@v4
+        with:
+          name: extent-test-report
+          path: reports/ExtentReport.html
